@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADHD会忘记的100件小事</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">给容易被打断的一天，一个温和的提醒角落</p>
+      <h1>ADHD会忘记的100件小事</h1>
+      <p class="hero-text">不用一次做好很多。现在先挑一件，慢慢来就可以。</p>
+    </header>
+
+    <main class="content">
+      <section class="panel panel-primary" aria-labelledby="today-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">先从这里开始</p>
+            <h2 id="today-title">今天先做这3件</h2>
+            <p class="panel-text">如果脑子里有点乱，就先照顾这三件小事。</p>
+          </div>
+          <button id="refresh-today-btn" class="action-btn" type="button">换一组3件事</button>
+        </div>
+        <div id="today-list" class="task-stack" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="random-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">卡住的时候</p>
+            <h2 id="random-title">随机抽一件事</h2>
+            <p class="panel-text">只看一件也没关系，先让身体动一下。</p>
+          </div>
+          <button id="random-btn" class="action-btn" type="button">随机抽一件事</button>
+        </div>
+        <div id="random-card" class="random-card" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="checklist-title">
+        <div class="panel-head panel-head-wrap">
+          <div>
+            <p class="panel-kicker">慢慢清掉也很好</p>
+            <h2 id="checklist-title">全部100件</h2>
+            <p class="panel-text">这不是催促，只是把容易忘的小事排出来，方便你随手完成。</p>
+          </div>
+          <div class="panel-actions">
+            <p id="completion-count" class="completion-count">已完成 0 / 100</p>
+            <button id="shuffle-btn" class="action-btn" type="button">重新随机排序</button>
+          </div>
+        </div>
+        <div id="all-tasks" class="checklist" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

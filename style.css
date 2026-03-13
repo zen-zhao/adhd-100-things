@@ -1,0 +1,240 @@
+:root {
+  --bg: #f7f2ea;
+  --bg-soft: #fffaf4;
+  --panel: rgba(255, 252, 247, 0.9);
+  --panel-strong: #fff7ed;
+  --line: #dfd1bf;
+  --text: #3e342c;
+  --muted: #75665b;
+  --accent: #c47d56;
+  --accent-soft: #f3dcc9;
+  --done: #9f958d;
+  --shadow: 0 18px 42px rgba(116, 90, 69, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(255, 245, 228, 0.9), transparent 38%),
+    linear-gradient(180deg, #fbf7f1 0%, var(--bg) 100%);
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(100%, 58rem);
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.hero {
+  padding: 1rem 0 1.5rem;
+}
+
+.eyebrow,
+.panel-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.hero h1,
+.panel h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.02em;
+}
+
+.hero-text,
+.panel-text {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.02rem;
+}
+
+.content {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(223, 209, 191, 0.8);
+  border-radius: 1.5rem;
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.panel-primary {
+  background: linear-gradient(180deg, rgba(255, 248, 238, 0.95), rgba(255, 252, 247, 0.95));
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-head-wrap {
+  flex-wrap: wrap;
+}
+
+.panel-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  border: 1px solid rgba(196, 125, 86, 0.35);
+  background: linear-gradient(180deg, #fff4e7, #f9e4d3);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.85rem 1.2rem;
+  min-height: 3rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: 0 10px 24px rgba(196, 125, 86, 0.12);
+}
+
+.action-btn:hover,
+.action-btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(196, 125, 86, 0.18);
+  outline: none;
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+.task-stack,
+.checklist {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.task-card,
+.checklist-item,
+.random-card {
+  border-radius: 1.1rem;
+  border: 1px solid rgba(223, 209, 191, 0.85);
+  background: var(--bg-soft);
+}
+
+.task-card,
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+}
+
+.task-card input,
+.checklist-item input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.18rem;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.task-copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.task-title {
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.task-note {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.is-done .task-title {
+  color: var(--done);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.random-card {
+  padding: 1.1rem 1rem;
+  min-height: 6.5rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: center;
+}
+
+.random-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.random-task {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.completion-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+@media (max-width: 720px) {
+  .panel-head {
+    flex-direction: column;
+  }
+
+  .panel-actions {
+    width: 100%;
+  }
+
+  .action-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (min-width: 721px) {
+  .page-shell {
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .panel {
+    padding: 1.4rem;
+  }
+
+  .checklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
